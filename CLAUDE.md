@@ -42,8 +42,8 @@ constructors in place of a session.
 Entry point: `cmd/ephemeral-roles/ephemeral-roles.go`. On startup it: parses env vars (via `caarlos0/env`,
 see `environmentVariables` struct), derives a shard ID from `INSTANCE_NAME` (expects a trailing
 `-<N>` from the StatefulSet pod name), builds a `logging.Logger` and an HTTP client, builds the disgo
-`*bot.Client` (`disgo.New` with sharding config, gateway intents — only `IntentGuilds`,
-`IntentGuildVoiceStates`, and `IntentGuildMembers` — cache flags, the HTTP client, and the
+`*bot.Client` (`disgo.New` with sharding config, gateway intents — only `IntentGuilds` and
+`IntentGuildVoiceStates`, no privileged intents — cache flags, the HTTP client, and the
 `logging.Logger` via `bot.WithLogger`), registers callback event listeners, opens the shard manager,
 starts the Prometheus monitoring goroutine, and starts the HTTP server. Shutdown is on SIGINT/SIGTERM.
 

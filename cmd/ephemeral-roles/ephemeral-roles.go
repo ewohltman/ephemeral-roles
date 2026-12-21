@@ -34,12 +34,12 @@ const (
 	monitorInterval = 10 * time.Second
 
 	// intents subscribes to only the gateway events the bot handles: guild,
-	// channel, and role changes (IntentGuilds), the core VoiceStateUpdate
-	// event (IntentGuildVoiceStates), and member changes for the member cache
-	// and counts (IntentGuildMembers).
+	// channel, and role changes (IntentGuilds) and the core VoiceStateUpdate
+	// event (IntentGuildVoiceStates). No privileged intents: the member and its
+	// roles come from the voice state payload, and GUILD_CREATE always carries
+	// the bot's own member and the guild's member_count.
 	intents = gateway.IntentGuilds |
-		gateway.IntentGuildVoiceStates |
-		gateway.IntentGuildMembers
+		gateway.IntentGuildVoiceStates
 )
 
 type environmentVariables struct {
