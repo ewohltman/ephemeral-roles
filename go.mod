@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/Bufferoverflovv/slog-discord v1.0.0
 	github.com/caarlos0/env/v11 v11.4.2
-	github.com/disgoorg/disgo v0.20.0
+	github.com/disgoorg/disgo v0.21.0
 	github.com/disgoorg/snowflake/v2 v2.0.3
 	github.com/prometheus/client_golang v1.25.0
 	github.com/stretchr/testify v1.12.1
